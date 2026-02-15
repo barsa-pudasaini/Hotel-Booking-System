@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hotels</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <div class="container">
+        <h2>All Hotels</h2>
+
+        <div class="filter-bar">
+            <input type="text" id="search" placeholder="Search hotel...">
+            <select id="sort">
+                <option value="">Sort By</option>
+                <option value="low">Cheap to Expensive</option>
+                <option value="high">Expensive to Cheap</option>
+            </select>
+            <button onclick="applyFilter()">Apply</button>
+        </div>
+
+        <div class="hotel-grid" id="hotelList"></div>
+    </div>
+
+    <script src="js/hotels.js"></script>
+    <script>
+        fetch("navbar.html").then(res => res.text()).then(data => {
+            document.getElementById("navbar").innerHTML = data;
+        });
+
+        let filtered = [...hotels];
+
+        function displayHotels(data) {
+            const list = document.getElementById("hotelList");
+            list.innerHTML = "";
+            data.forEach(hotel => {
+                list.innerHTML += `
+        <div class="card">
+            <img src="${hotel.image}">
+            <div class="card-body">
+                <h3>${hotel.name}</h3>
+                <p>${hotel.country}</p>
+                <p>$${hotel.price}</p>
+                <button onclick="viewHotel(${hotel.id})">View</button>
+            </div>
+        </div>`;
+            });
+        }
+
+        function applyFilter() {
+            const search = document.getElementById("search").value.toLowerCase();
+            const sort = document.getElementById("sort").value;
+
+            filtered = hotels.filter(h => h.name.toLowerCase().includes(search));
+
+            if (sort === "low") filtered.sort((a, b) => a.price - b.price);
+            if (sort === "high") filtered.sort((a, b) => b.price - a.price);
+
+            displayHotels(filtered);
+        }
+
+        function viewHotel(id) {
+            localStorage.setItem("selectedHotel", id);
+            location.href = "hoteldetails.html";
+        }
+
+        displayHotels(filtered);
+    </script>
+    <div id="footer"></div>
+    
+    <script>
+        fetch("footer.html").then(res => res.text()).then(data => {
+            document.getElementById("footer").innerHTML = data;
+        });
+    </script>
+
+</body>
+
+</html>

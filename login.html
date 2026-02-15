@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login - Himalayan Haven</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2>Welcome Back</h2>
+            <p>Login to continue your journey</p>
+
+            <input type="text" id="email" placeholder="Enter Email">
+            <input type="password" id="password" placeholder="Enter Password">
+
+            <button onclick="login()">Login</button>
+
+            <p class="switch">
+                Don’t have an account?
+                <a href="register.html">Register</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script>
+        fetch("navbar.html").then(r => r.text()).then(d => {
+            document.getElementById("navbar").innerHTML = d;
+        });
+        fetch("footer.html").then(r => r.text()).then(d => {
+            document.getElementById("footer").innerHTML = d;
+        });
+
+        function login() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            if (email === "" || password === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            /* AUTO LOGIN SYSTEM */
+            localStorage.setItem("user", JSON.stringify({ email, password }));
+            localStorage.setItem("loggedIn", "true");
+
+            alert("Login Successful 🎉");
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>

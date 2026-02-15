@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register - Himalayan Haven</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2>Create Account</h2>
+            <p>Join Himalayan Haven today</p>
+
+            <input type="text" id="email" placeholder="Enter Email">
+            <input type="password" id="password" placeholder="Create Password">
+            <input type="password" id="confirm" placeholder="Confirm Password">
+
+            <button onclick="register()">Register</button>
+
+            <p class="switch">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script>
+        fetch("navbar.html").then(r => r.text()).then(d => {
+            document.getElementById("navbar").innerHTML = d;
+        });
+        fetch("footer.html").then(r => r.text()).then(d => {
+            document.getElementById("footer").innerHTML = d;
+        });
+
+        function register() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const confirm = document.getElementById("confirm").value;
+
+            if (email === "" || password === "" || confirm === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            if (password !== confirm) {
+                alert("Passwords do not match");
+                return;
+            }
+
+            localStorage.setItem("user", JSON.stringify({ email, password }));
+            localStorage.setItem("loggedIn", "true");
+
+            alert("Account Created Successfully 🎉");
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>

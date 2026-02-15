@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Bookings</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <div class="container">
+        <h2>Your Bookings</h2>
+        <div class="hotel-grid" id="bookingList"></div>
+    </div>
+
+    <script src="js/hotels.js"></script>
+    <script>
+        fetch("navbar.html").then(res => res.text()).then(data => {
+            document.getElementById("navbar").innerHTML = data;
+        });
+
+        const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+        const container = document.getElementById("bookingList");
+
+        if (bookings.length === 0) {
+            container.innerHTML = "<p>No bookings yet.</p>";
+        } else {
+            bookings.forEach(hotel => {
+                container.innerHTML += `
+<div class="card">
+<img src="${hotel.image}">
+<div class="card-body">
+<h3>${hotel.name}</h3>
+<p>${hotel.country}</p>
+<p>$${hotel.price}</p>
+</div>
+</div>`;
+            });
+        }
+    </script>
+
+</body>
+
+</html>
